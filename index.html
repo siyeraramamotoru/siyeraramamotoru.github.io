@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src 'self' blob: data:; font-src blob: data:; worker-src blob: https://cdn.jsdelivr.net; base-uri 'none'; form-action 'none'; connect-src blob: data: https://cdn.jsdelivr.net https://*.wikipedia.org https://*.wikisource.org https://archive.org https://api.crossref.org">
+<title>Kaynak Arama</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13191a);--ink:light-dark(#182224,#e8efee);--mu:light-dark(#566568,#9fb0b1);--ln:light-dark(#d3dddd,#334042);--pn:light-dark(#eff5f4,#1c2526);--ana:light-dark(#0b6157,#5cc7b7);--ust:light-dark(#fff,#0c1b19);--vur:light-dark(#ffe58a,#705a10)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI","Segoe UI Historic","Microsoft YaHei",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}button,label.d{cursor:pointer}
+:focus-visible{outline:3px solid var(--ana);outline-offset:2px}
+main,.ic{max-width:860px;margin:0 auto;padding:0 18px}
+header{background:var(--pn);border-bottom:1px solid var(--ln);padding:22px 0 16px}
+h1{font-size:24px;margin:0 0 12px}h2{font-size:18px;margin:28px 0 4px}
+form{display:flex;flex-wrap:wrap;gap:8px}#q{flex:1 1 300px;min-width:0;font-size:18px;padding:11px 14px;border:2px solid var(--ana);border-radius:6px;background:var(--bg)}
+.b{background:var(--ana);color:var(--ust);border:2px solid var(--ana);border-radius:6px;padding:8px 20px;font-weight:600}.b.i{background:var(--bg);color:var(--ana)}
+.s{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;align-items:center}.s label{display:flex;gap:6px;align-items:center}
+#dil{border:0;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px}#dil legend{float:left;font-weight:600;padding:4px 6px 4px 0}#dil label{border:1px solid var(--ln);border-radius:6px;padding:4px 11px;background:var(--bg);cursor:pointer}#dil input{position:absolute;opacity:0;width:1px;height:1px}#dil label:has(:checked){background:var(--ana);color:var(--ust);border-color:var(--ana)}#dil label:focus-within{outline:3px solid var(--ana);outline-offset:2px}#dil small{opacity:.75;margin-left:5px}
+select,#yol{padding:6px 8px;border:1px solid var(--ln);border-radius:5px;background:var(--bg);max-width:100%}#d{width:220px}#yol{width:320px}
+#dz{margin-top:10px;color:var(--mu);font-size:14px}#dz progress{width:160px;accent-color:var(--ana);vertical-align:middle}
+#say,.not{margin:20px 0 4px;color:var(--mu)}.not{margin:4px 0;font-size:14px}
+article{padding:18px 0;border-bottom:1px solid var(--ln)}
+.k{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:6px}.k b{font-size:17px}.k span{color:var(--mu);font-size:14px;overflow-wrap:anywhere}.k .a{margin-left:auto}
+a{color:var(--ana);font-weight:600}
+.ar{direction:rtl;font:23px/1.9 "Sakkal Majalla","Traditional Arabic","Segoe UI Historic","Times New Roman",serif;margin:0 0 8px}.tr{margin:0;overflow-wrap:anywhere}
+.kisa .ar,.kisa .tr{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}.kisa .ar{-webkit-line-clamp:3}
+#w article{padding:12px 0}
+mark{background:var(--vur);color:inherit;border-radius:2px}
+.y{border:0;background:none;color:var(--ana);padding:6px 0;font-weight:600}
+#cok{margin:20px 0;padding:10px 20px;border:1px solid var(--ln);border-radius:6px;background:var(--pn)}
+details{margin:30px 0 50px}summary{cursor:pointer;font-weight:600}details li{overflow-wrap:anywhere}#kit{max-height:320px;overflow:auto}
+.d,.g{display:inline-block;border:1px solid var(--ln);border-radius:6px;padding:7px 14px;background:var(--pn)}.d:focus-within{outline:3px solid var(--ana)}.d input{position:absolute;opacity:0;width:1px;height:1px}
+#kit li button{margin-left:8px;padding:2px 6px}
+html:has(dialog[open]){overflow:hidden}dialog{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink)}dialog[open]{display:flex;flex-direction:column}
+#gu{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 14px;background:var(--pn);border-bottom:1px solid var(--ln)}#gu b{overflow-wrap:anywhere}#gn{color:var(--mu);font-size:14px}.gd{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.gd .g{padding:4px 10px;background:var(--bg)}#gp{width:64px;padding:4px 6px;border:1px solid var(--ln);border-radius:5px;background:var(--bg)}
+#gm{flex:1;overflow:auto;background:light-dark(#dfe7e6,#0c1112);padding:14px}#gy{position:relative;margin:0 auto;background:#fff}#gc{display:block;width:100%;height:100%}
+#gh i{position:absolute;background:#ffe100;mix-blend-mode:multiply;border-radius:2px}
+.textLayer{position:absolute;inset:0;overflow:clip;line-height:1;text-align:initial;transform-origin:0 0;font-family:sans-serif}.textLayer :is(span,br){color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0 0}.textLayer span.markedContent{top:0;height:0}
+.textLayer[data-main-rotation="90"]{transform:rotate(90deg) translateY(-100%)}.textLayer[data-main-rotation="180"]{transform:rotate(180deg) translate(-100%,-100%)}.textLayer[data-main-rotation="270"]{transform:rotate(270deg) translateX(-100%)}
+</style></head><body>
+<header><div class="ic"><h1>Kaynak Arama</h1>
+<form id="f" role="search"><input id="q" type="search" placeholder="Herhangi bir dilde yazın" aria-label="Aranacak metin" dir="auto" autocomplete="off"><button class="b">Belgelerimde ara</button><button class="b i" type="button" id="web">Web’de ara</button></form>
+<fieldset id="dil"><legend>Şu dilde ara:</legend></fieldset>
+<div class="s"><label><input type="radio" name="m" value="kelime" checked>Kelimeler</label><label><input type="radio" name="m" value="ifade">Tam ifade</label><select id="d" aria-label="Belge"><option value="0">Tüm belgeler</option></select></div>
+<div id="dz" role="status"></div></div></header>
+<main><p id="say" role="status"></p><div id="r"></div><button id="cok" hidden>Daha fazla göster</button><div id="w"></div>
+<details open id="bel"><summary>Belgelerim</summary>
+<p>PDF, Word (docx), EPUB, HTML ve metin dosyaları ekleyebilirsiniz. Belgeleriniz yalnızca bu tarayıcıda saklanır, hiçbir yere gönderilmez ve başkası göremez. Tarayıcı verilerini silerseniz belgeler de silinir; asıllarını saklayın.</p>
+<p><label class="d">Dosya ekle<input id="up" type="file" accept=".pdf,.docx,.epub,.html,.htm,.txt,.md" multiple></label> <label class="d">Klasör ekle<input id="uk" type="file" webkitdirectory></label></p>
+<p id="um" role="status"></p>
+<p id="op" hidden><span id="os"></span> <select id="od" aria-label="Taranmış sayfaların dili"></select> <button class="g" id="ob">Taranmış sayfaları oku</button></p>
+<ul id="kit"></ul></details></main>
+<dialog id="gos" aria-labelledby="gt"><div id="gu"><b id="gt"></b><span id="gn" role="status"></span><span class="gd"><button class="g" id="g1">Önceki</button> <label>Sayfa <input id="gp" inputmode="numeric"></label> <span id="gs"></span> <button class="g" id="g2">Sonraki</button> <button class="g" id="gk" aria-label="Küçült">−</button> <button class="g" id="gb" aria-label="Büyüt">+</button> <button class="g" id="ga">Boyalı PDF’i aç</button> <button class="g" id="gx">Kapat</button></span></div>
+<div id="gm"><div id="gy"><canvas id="gc"></canvas><div id="gh"></div><div id="gl" class="textLayer"></div></div></div></dialog>
+<script>
+const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let bas=0,no=0,wno=0,son=null;const ad=s=>s.replace(/\.(pdf|docx|epub|html?|txt|md)$/i,''),pdf=s=>/\.pdf$/i.test(s);
+function bag(t,u){const l=E('a','',t);l.href=u;l.target='_blank';l.rel='noopener noreferrer';return l}
+
+// Web araması: sorgu doğrudan bu tarayıcıdan aşağıdaki açık kaynaklara gider
+const DIL={tr:'Türkçe',ar:'Arapça',en:'İngilizce',es:'İspanyolca',de:'Almanca',zh:'Çince',he:'İbranice',arc:'Süryanice/Aramice',el:'Yunanca',la:'Latince',fa:'Farsça',fr:'Fransızca',it:'İtalyanca',sa:'Sanskritçe'};
+const ARSIV={tr:'tur OR Turkish',ar:'ara OR Arabic',en:'eng OR English',es:'spa OR Spanish',de:'ger OR deu OR German',zh:'chi OR zho OR Chinese',he:'heb OR Hebrew',arc:'syr OR syc OR arc OR Syriac OR Aramaic',el:'gre OR ell OR grc OR Greek',la:'lat OR Latin',fa:'per OR fas OR Persian',fr:'fre OR fra OR French',it:'ita OR Italian',sa:'san OR Sanskrit'};
+const dilsec=()=>document.querySelector('[name=dil]:checked').value;let sonis=null;
+for(const [k,v] of [['','Tüm diller'],...Object.entries(DIL)]){const l=E('label'),i=E('input');i.type='radio';i.name='dil';i.value=k;i.checked=!k;i.onchange=()=>sonis&&$('q').value.trim()&&sonis();l.append(i,v,E('small'));$('dil').append(l)}
+const dilbul=q=>/[\u0700-\u074f]/.test(q)?'arc':/[\u0590-\u05ff]/.test(q)?'he':/[\u0600-\u06ff]/.test(q)?'ar':/[\u0370-\u03ff\u1f00-\u1fff]/.test(q)?'el':/[\u3400-\u9fff]/.test(q)?'zh':'';
+async function al(u,p){const c=await fetch(u+'?'+new URLSearchParams(p),{signal:AbortSignal.timeout(15000),credentials:'omit'});if(!c.ok)throw Error(c.status);return c.json()}
+const duz=h=>new DOMParser().parseFromString(h||'','text/html').body.textContent.trim();
+// Wikimedia istekleri tek tek ve aralıklı gider; sınır uyarısında (429) beklenip bir kez daha denenir
+let kuyruk=Promise.resolve();const bekle=ms=>new Promise(r=>setTimeout(r,ms));
+function wiki(site,d,p){const n=wno,is=async()=>{if(n!==wno)throw Error('iptal');const git=()=>al(`https://${d}.${site}.org/w/api.php`,{action:'query',format:'json',origin:'*',...p});try{return await git()}catch(e){if(e.message!=='429')throw e;await bekle(5000);return git()}finally{await bekle(300)}};const s=kuyruk.then(is);kuyruk=s.catch(()=>{});return s}
+async function wara(site,d,q,n){const j=await wiki(site,d,{list:'search',srsearch:q,srlimit:n});return(j.query?.search||[]).map(x=>({b:x.title,u:`https://${d}.${site}.org/wiki/${encodeURIComponent(x.title.replaceAll(' ','_'))}`,o:duz(x.snippet)}))}
+// Konunun öteki dillerdeki adını, en ilgili maddenin dil bağlantılarından bulur
+const KB={}; // bulunan karşılıklar; kaynak yanıt vermezse başka dile atlanmaz, yanlış konuya gidilir
+async function karsilik(q,sd){if(sd&&dilbul(q)===sd)return{d:sd,k:{[sd]:q}};if(KB[q])return KB[q];const ds=dilbul(q)?[dilbul(q)]:['tr','en','de','es'];for(const d of ds){try{const j=await wiki('wikipedia',d,{generator:'search',gsrsearch:q,gsrlimit:1,prop:'langlinks',lllimit:500}),s=Object.values(j.query?.pages||{})[0];if(s){const k={[d]:s.title};for(const l of s.langlinks||[])k[l.lang]=l['*'];return KB[q]={d,k}}}catch{break}}return{d:dilbul(q)||'tr',k:{}}}
+function bolum(t,L,not){const f=document.createDocumentFragment();f.append(E('h2','',t));if(not)f.append(E('p','not',not));for(const x of L){const a=E('article'),k=E('div','k');k.append(bag(x.b,x.u));if(x.e)k.append(E('span','',x.e));a.append(k);if(x.o){const p=E('p','tr',x.o);p.dir='auto';a.append(p)}f.append(a)}return f}
+async function webara(){const q=$('q').value.trim(),sd=dilsec();if(!q)return;const n=++wno;no++;$('r').replaceChildren();$('w').replaceChildren();$('cok').hidden=true;son=null;$('say').textContent='Web’de '+(sd?DIL[sd]+' ':'')+'aranıyor…';
+ const {d,k}=await karsilik(q,sd);if(n!==wno)return;const t=sd?(k[sd]||q):q;
+ const e=encodeURIComponent(t),p=E('p','not','Aynı aramayı genel arama motorunda aç: ');[['Google','https://www.google.com/search?q='],['Google Scholar','https://scholar.google.com/scholar?q='],['Google Books','https://www.google.com/search?tbm=bks&q='],['DuckDuckGo','https://duckduckgo.com/?q=']].forEach(([a,u],i)=>p.append(i?' · ':'',bag(a,u+e)));$('w').append(p);if(sd&&t!==q)$('w').append(E('p','not',DIL[sd]+' karşılığı: '+t));if(sd&&!k[sd]&&dilbul(q)!==sd)$('w').append(E('p','not',DIL[sd]+' karşılığı bulunamadı, yazdığınız haliyle aranıyor. Kelimeyi doğrudan '+DIL[sd]+' yazarsanız daha iyi sonuç alırsınız.'));
+ let say=0,hata=[];const isler=[];
+ const ekle=(t,not,s)=>{const y=E('section');$('w').append(y);isler.push(s.then(L=>{if(n===wno&&L.length){say+=L.length;y.append(bolum(t,L,not));$('say').textContent='Web’de aranıyor… Şimdilik '+say+' sonuç'}},()=>hata.push(t)))};
+ ekle('Internet Archive, kitaplar','',al('https://archive.org/advancedsearch.php',{q:`(${t.replace(/[^\p{L}\p{M}\p{N}\s]/gu,' ')}) AND mediatype:texts${sd?` AND language:(${ARSIV[sd]})`:''}`,'fl[]':'identifier,title,creator,language',rows:sd?15:8,output:'json'}).then(j=>j.response.docs.map(x=>({b:String(x.title||x.identifier),u:'https://archive.org/details/'+encodeURIComponent(x.identifier),e:[x.creator,x.language].flat().filter(Boolean).slice(0,3).join(', ')}))));
+ if(!sd)ekle('Crossref, akademik yayınlar','',al('https://api.crossref.org/works',{query:q,rows:6,select:'title,DOI,author,issued,container-title'}).then(j=>j.message.items.filter(x=>x.title?.[0]).map(x=>({b:duz(x.title[0]),u:'https://doi.org/'+encodeURI(x.DOI),e:[x.author?.[0]?.family,x.issued?.['date-parts']?.[0]?.[0],x['container-title']?.[0]].filter(Boolean).join(', ')}))));
+ for(const [st,ad2,m] of [['wikipedia','Vikipedi',sd?10:3],['wikisource','Vikikaynak (tam metinler)',sd?10:3]])for(const x in DIL){if(sd&&x!==sd)continue;const s=sd?t:x===d?q:k[x];if(!s||(st==='wikisource'&&x==='arc'))continue;ekle(ad2+', '+DIL[x],x===d?'':'Aranan: '+s,wara(st,x,s,m))}
+ await Promise.all(isler);if(n===wno)$('say').textContent=(say?'Web’de '+say+' sonuç':(hata.length?'Kaynaklar şu an yanıt vermedi, bir dakika sonra yeniden deneyin':'Web’de sonuç bulunamadı'))+(hata.length?'. Yanıt vermeyen kaynaklar: '+hata.join('; '):'')}
+$('web').onclick=()=>{sonis=webara;webara()};
+
+
+// ---------- Belgelerim: her şey bu tarayıcıda (IndexedDB) kalır ----------
+const CDN='https://cdn.jsdelivr.net/npm/',PJ=CDN+'pdfjs-dist@4.10.38/';
+let pj;const pdfjs=()=>pj??=import(PJ+'legacy/build/pdf.min.mjs').then(m=>{m.GlobalWorkerOptions.workerSrc=PJ+'legacy/build/pdf.worker.min.mjs';return m}).catch(e=>{pj=null;throw Error('PDF okuyucu indirilemedi, internet bağlantısını kontrol edin')});
+const pdfAc=async b=>(await pdfjs()).getDocument({data:await b.arrayBuffer(),cMapUrl:PJ+'cmaps/',cMapPacked:true,standardFontDataUrl:PJ+'standard_fonts/',isEvalSupported:false});
+const betik=u=>new Promise((t,h)=>{const s=E('script');s.src=u;s.onload=t;s.onerror=()=>h(Error('gerekli parça indirilemedi'));document.head.append(s)});
+
+let vt;const dbAc=()=>vt??=new Promise((t,h)=>{const r=indexedDB.open('kaynak-arama',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('bilgi',{keyPath:'id',autoIncrement:true});d.createObjectStore('dosya');d.createObjectStore('metin')};r.onsuccess=()=>t(r.result);r.onerror=()=>h(r.error)});
+const oku=async(s,k)=>{const d=await dbAc();return new Promise((t,h)=>{const o=d.transaction(s).objectStore(s),r=k===undefined?o.getAll():o.get(k);r.onsuccess=()=>t(r.result);r.onerror=()=>h(r.error)})};
+const yaz=async f=>{const d=await dbAc();return new Promise((t,h)=>{const x=d.transaction(['bilgi','dosya','metin'],'readwrite');let s;x.oncomplete=()=>t(s);x.onabort=x.onerror=()=>h(x.error?.name==='QuotaExceededError'?Error('tarayıcıda yer kalmadı'):x.error||Error('kaydedilemedi'));f(a=>x.objectStore(a),v=>s=v)})};
+
+// Yazım farklarını yok sayar (hareke, şapka, büyük harf, elif türleri). yer: her harfin asıl metindeki konumu
+const HD=new Map([...'ıiςσىيةهکكیيךכםמןנףפץצ'].reduce((a,c,i,L)=>i%2?a:[...a,[c,L[i+1]]],[])),HK=new Map;
+const harf=c=>{let v=HK.get(c);if(v===undefined){v=/\s/.test(c)?' ':[...c.normalize('NFKD').replace(/[\p{M}\u0640'’‘ʼʿʾ`´\u00ad\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/gu,'').toLowerCase().replace(/\p{M}/gu,'')].map(x=>HD.get(x)||x).join('');HK.set(c,v)}return v};
+function norm(s,yer){let o='',i=0,bos=true;while(i<s.length){const c=String.fromCodePoint(s.codePointAt(i));if((c==='-'||c==='\u00ad')&&s[i+1]==='\n'){i+=2;continue}const h=harf(c);if(h===' '){if(!bos){o+=' ';yer?.push(i)}bos=true}else if(h){o+=h;bos=false;if(yer)for(let k=0;k<h.length;k++)yer.push(i)}i+=c.length}return o}
+
+const DUR={tr:'ve bir bu da de için ile olarak dedi ki ne gibi daha çok o olan değil var her',en:'the and of to in that is was for it with as his he be on not this are from',es:'el la de que y en los se del las un por con una para es su no al lo',de:'der die und das den von zu mit sich des auf ist im dem nicht ein eine als auch es',fr:'le la les des et de en du une que est dans qui par pour il au sur pas ne',it:'il di che la e in un per è una con non del della sono le si dei nel al',la:'et in est non ad cum ut qui quod sed ex sunt autem enim quae ab per esse aut eius'};
+const DS=Object.entries(DUR).map(([k,v])=>[k,new Set(v.split(' '))]);
+function dilleri(t){const s=t.slice(0,6000),n=r=>(s.match(r)||[]).length,top=n(/\p{L}/gu)||1,L=[],var_=x=>x>=8&&x/top>.04;
+ const a=n(/[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff]/g);if(var_(a))L.push(n(/[پچژگ]/g)/a>.015?'fa':'ar');
+ for(const [k,r] of [['he',/[\u0590-\u05ff]/g],['arc',/[\u0700-\u074f]/g],['el',/[\u0370-\u03ff\u1f00-\u1fff]/g],['zh',/[\u3400-\u9fff]/g],['sa',/[\u0900-\u097f]/g]])if(var_(n(r)))L.push(k);
+ if(var_(n(/[a-zçğıöşüâîûßñáéíóúàèìòùäêôœæ]/gi))){const w=s.toLocaleLowerCase('tr').replaceAll('ı','i').match(/\p{L}+/gu)||[];let eb=0,e='';for(const [k,S] of DS){let p=w.filter(x=>S.has(x)).length;if(k==='tr')p+=n(/[ğşıİ]/g)/3;if(k==='de')p+=n(/ß/g);if(k==='es')p+=n(/[ñ¿¡]/g);if(p>eb){eb=p;e=k}}if(e)L.push(e)}return L}
+
+// ---------- Belgeleri okuma ----------
+const parcala=t=>{const L=[];let b='';for(const p of t.replace(/\r/g,'').split(/\n+/)){for(let i=0;i<p.length||!i;i+=1500){const x=p.slice(i,i+1500);if(b.length+x.length>1500&&b){L.push(b);b=''}b+=(b?'\n':'')+x;if(!p.length)break}}if(b.trim())L.push(b);return L};
+// Metin parçalarını birleştirir; bas: her parçanın başladığı yer
+function birlestir(items){let t='';const bas=[];for(const x of items){if(x.str===undefined)continue;bas.push(t.length);t+=x.str;if(x.hasEOL)t+='\n'}return{t,bas}}
+async function htmlMetni(h){const d=new DOMParser().parseFromString(h,'text/html');d.querySelectorAll('script,style,noscript').forEach(x=>x.remove());d.querySelectorAll('p,div,br,li,h1,h2,h3,h4,h5,h6,tr,blockquote').forEach(x=>x.append('\n'));d.querySelectorAll('br').forEach(x=>x.replaceWith('\n'));return d.body.textContent}
+function coz(b){const u=new Uint8Array(b);if(u[0]===255&&u[1]===254)return new TextDecoder('utf-16le').decode(u);if(u[0]===254&&u[1]===255)return new TextDecoder('utf-16be').decode(u);try{return new TextDecoder('utf-8',{fatal:true}).decode(u)}catch{return new TextDecoder('windows-1254').decode(u)}}
+async function zip(b,sec){const m=await import(CDN+'fflate@0.8.2/esm/browser.js');let top=0;return m.unzipSync(new Uint8Array(b),{filter:x=>sec(x.name)&&(top+=x.originalSize)<4e8})}
+const xml=u=>new DOMParser().parseFromString(new TextDecoder().decode(u),'text/xml');
+async function belgeOku(f,ilerle){const u=f.name.split('.').pop().toLowerCase();
+ if(u==='pdf'){const g=await pdfAc(f),p=await g.promise,L=[];try{for(let i=1;i<=p.numPages;i++){let t='';try{const s=await p.getPage(i);t=birlestir((await s.getTextContent()).items).t;s.cleanup()}catch{}L.push(t);if(i%10===0)ilerle(i,p.numPages)}}finally{await g.destroy()}return L}
+ const b=await f.arrayBuffer();
+ if(u==='docx'){const z=await zip(b,n=>/^word\/(document|footnotes|endnotes)\.xml$/.test(n));if(!z['word/document.xml'])throw Error('Word dosyası bozuk');return parcala(Object.keys(z).sort().map(k=>[...xml(z[k]).getElementsByTagNameNS('*','p')].map(p=>[...p.getElementsByTagNameNS('*','t')].map(x=>x.textContent).join('')).join('\n')).join('\n'))}
+ if(u==='epub'){const z=await zip(b,n=>/\.(xml|opf|x?html?)$/i.test(n)),y=xml(z['META-INF/container.xml']).getElementsByTagNameNS('*','rootfile')[0].getAttribute('full-path'),o=xml(z[y]),kok='http://x/'+y,M={};for(const i of o.getElementsByTagNameNS('*','item'))M[i.getAttribute('id')]=decodeURIComponent(new URL(i.getAttribute('href'),kok).pathname.slice(1));const L=[];for(const i of o.getElementsByTagNameNS('*','itemref')){const d=z[M[i.getAttribute('idref')]];if(d)L.push(...parcala(await htmlMetni(new TextDecoder().decode(d))))}return L}
+ const t=coz(b);return parcala(/^html?$/.test(u)?await htmlMetni(t):t)}
+
+let bilgiler=[],isliyor=false;const bellek=new Map;let bellekBoy=0;
+async function metin(id){let m=bellek.get(id);if(!m){m=await oku('metin',id)||[];const b=m.reduce((a,x)=>a+x.t.length+x.n.length,0);if(bellekBoy+b<12e7){bellek.set(id,m);bellekBoy+=b}}return m}
+const unut=id=>{const m=bellek.get(id);if(m){bellekBoy-=m.reduce((a,x)=>a+x.t.length+x.n.length,0);bellek.delete(id)}};
+const sayfaYap=t=>({t,n:norm(t),d:dilleri(t)});
+const ozet=(P,p)=>{const d={};let k=0,bos=0;for(const x of P){if(x.n.length>=10)k++;else if(p&&!x.o)bos++;for(const y of x.d)d[y]=(d[y]||0)+1}return{sayfa:P.length,kayit:k,bos,diller:d}};
+async function ekle_(L){if(isliyor){$('um').textContent='Önceki işlem sürüyor, bitmesini bekleyin.';return}L=[...L].filter(f=>/\.(pdf|docx|epub|html?|txt|md)$/i.test(f.name));if(!L.length){$('um').textContent='Desteklenen belge bulunamadı.';return}
+ isliyor=true;navigator.storage?.persist?.();const hata=[];let tam=0,ayni=0;
+ for(const [i,f] of L.entries()){const a=(f.webkitRelativePath||f.name).split('/').slice(f.webkitRelativePath?1:0).join(' - '),yazi=x=>$('um').textContent=(i+1)+' / '+L.length+' okunuyor: '+a+(x||'');
+  if(bilgiler.some(x=>x.ad===a&&x.boy===f.size)){ayni++;continue}yazi();
+  try{const P=(await belgeOku(f,(x,y)=>yazi(', sayfa '+x+' / '+y))).map(sayfaYap);if(!P.length)throw Error('içinde metin yok');const b={ad:a,boy:f.size,...ozet(P,pdf(a))},v=new Blob([await f.arrayBuffer()],{type:pdf(a)?'application/pdf':'application/octet-stream'});
+   b.id=await yaz((s,son)=>{s('bilgi').add(b).onsuccess=e=>{const id=e.target.result;son(id);s('dosya').put(v,id);s('metin').put(P,id)}});bilgiler.push(b);tam++;if(tam%10===0||L.length<10)liste()}
+  catch(e){hata.push(a+': '+(e.name==='PasswordException'?'şifreli PDF':e.name==='InvalidPDFException'?'bozuk PDF':e.message))}}
+ isliyor=false;$('um').textContent=tam+' belge eklendi.'+(ayni?' '+ayni+' belge zaten vardı.':'')+(hata.length?' '+hata.length+' belge eklenemedi: '+hata.slice(0,5).join('; ')+(hata.length>5?' …':''):'');liste()}
+for(const x of ['up','uk'])$(x).onchange=e=>{const L=[...e.target.files];e.target.value='';ekle_(L)};
+ondragover=e=>e.preventDefault();ondrop=e=>{e.preventDefault();if(e.dataTransfer.files.length)ekle_(e.dataTransfer.files)};
+onbeforeunload=e=>{if(isliyor)e.preventDefault()};
+
+function liste(){bilgiler.sort((a,b)=>a.ad.localeCompare(b.ad,'tr',{numeric:true}));const s=$('d').value,D={};let k=0,bos=0;for(const b of bilgiler){k+=b.kayit;bos+=b.bos;for(const x in b.diller)D[x]=(D[x]||0)+b.diller[x]}
+ $('d').replaceChildren(new Option('Tüm belgeler',0),...bilgiler.map(x=>new Option(ad(x.ad),x.id)));$('d').value=s;if(!$('d').value)$('d').value=0;
+ document.querySelectorAll('[name=dil]').forEach(i=>{if(i.value)i.parentNode.querySelector('small').textContent=D[i.value]?.toLocaleString('tr')||''});
+ $('dz').textContent=bilgiler.length?bilgiler.length.toLocaleString('tr')+' belge, '+k.toLocaleString('tr')+' sayfa/bölüm aranabilir.':'Henüz belge eklemediniz. Aşağıdan dosya ekleyin ya da web’de arayın.';
+ $('op').hidden=!bos;$('os').textContent=bos.toLocaleString('tr')+' sayfada seçilebilir yazı yok (taranmış olabilir). Dili seçip okutun:';
+ $('kit').replaceChildren(...bilgiler.map(x=>{const l=E('li','',x.ad+' ('+x.sayfa+(pdf(x.ad)?' sayfa)':' bölüm)')),b=E('button','y','Sil');b.setAttribute('aria-label',x.ad+' belgesini sil');b.onclick=async()=>{if(isliyor){$('um').textContent='Önce süren işlemin bitmesini bekleyin.';return}if(!confirm(x.ad+' bu tarayıcıdan silinsin mi? Bilgisayarınızdaki asıl dosya silinmez.'))return;await yaz(s=>{for(const a of ['bilgi','dosya','metin'])s(a).delete(x.id)});unut(x.id);bilgiler=bilgiler.filter(y=>y!==x);liste()};l.append(b);return l}))}
+
+// ---------- Taranmış sayfalar ----------
+const OCR={tr:'tur',ar:'ara',en:'eng',es:'spa',de:'deu',zh:'chi_sim',he:'heb',arc:'syr',el:'ell',grc:'grc',la:'lat',fa:'fas',fr:'fra',it:'ita',sa:'san'};
+$('od').append(new Option('Türkçe + Arapça','tur+ara'),...Object.entries(OCR).map(([k,v])=>new Option(k==='grc'?'Eski Yunanca':DIL[k],v)));
+let dur=false;
+// Yan taranmış sayfalar için: sayfayı 90 ya da 270 derece döndürür
+function cevir(c,a){const y=E('canvas'),g=y.getContext('2d');y.width=c.height;y.height=c.width;if(a===90)g.translate(c.height,0);else g.translate(0,c.width);g.rotate(a===90?Math.PI/2:-Math.PI/2);g.drawImage(c,0,0);return y}
+$('ob').onclick=async()=>{if($('ob').dataset.is){dur=true;$('ob').textContent='Durduruluyor…';return}if(isliyor)return;isliyor=true;dur=false;$('ob').dataset.is=1;$('ob').textContent='Durdur';$('um').textContent='Okuyucu hazırlanıyor. İlk seferde dil dosyası iner…';let w,say=0;const top=bilgiler.reduce((a,b)=>a+b.bos,0);
+ try{if(!window.Tesseract)await betik(CDN+'tesseract.js@5.1.1/dist/tesseract.min.js');w=await Tesseract.createWorker($('od').value.split('+'),1,{workerPath:CDN+'tesseract.js@5.1.1/dist/worker.min.js',corePath:CDN+'tesseract.js-core@5.1.1'});
+  for(const b of bilgiler.filter(x=>x.bos)){if(dur)break;const P=await oku('metin',b.id),g=await pdfAc(await oku('dosya',b.id)),p=await g.promise,kaydet=async()=>{Object.assign(b,ozet(P,true));await yaz(s=>{s('metin').put(P,b.id);s('bilgi').put(b)});unut(b.id)};
+   try{for(let i=0;i<P.length&&!dur;i++){if(P[i].n.length>=10||P[i].o)continue;$('um').textContent='Taranmış sayfa okunuyor: '+(++say)+' / '+top+' ('+b.ad+', sayfa '+(i+1)+')';
+     const s=await p.getPage(i+1),v0=s.getViewport({scale:1}),v=s.getViewport({scale:Math.min(3,2400/Math.max(v0.width,v0.height))}),c=E('canvas');c.width=v.width;c.height=v.height;await s.render({canvasContext:c.getContext('2d'),viewport:v}).promise;let data=(await w.recognize(c)).data,yon=0;if(data.confidence<65)for(const a of [90,270]){const x=(await w.recognize(cevir(c,a))).data;if(x.confidence>data.confidence+5){data=x;yon=a}}const gen=yon?c.height:c.width,yuk=yon?c.width:c.height;let t='';const k=[];
+     for(const x of data.words||[]){if(x.confidence<30)continue;const l=x.bbox.x0/gen,u=x.bbox.y0/yuk,r=x.bbox.x1/gen,d=x.bbox.y1/yuk;k.push([t.length,...(yon===90?[u,1-r,d,1-l]:yon===270?[1-d,l,1-u,r]:[l,u,r,d]).map(z=>+z.toFixed(4))]);t+=x.text+' '}
+     P[i]={...sayfaYap(t),o:1,k};c.width=0;s.cleanup();if(say%10===0)await kaydet()}}finally{await kaydet();await g.destroy()}}
+  $('um').textContent=say+' sayfa okundu.'}catch(e){$('um').textContent='Taranmış sayfalar okunamadı: '+(e.message||e)}
+ await w?.terminate();isliyor=false;delete $('ob').dataset.is;$('ob').textContent='Taranmış sayfaları oku';liste()};
+
+// ---------- Arama ----------
+const kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function sorguYap(q,mod){const n=norm(q).trim();let L=mod==='ifade'?[n]:n.match(/[\p{L}\p{N}]+/gu)||[];L=[...new Set(L)].filter(Boolean).slice(0,12);
+ return{ifade:n,L:L.map(t=>{let ic=t,r;if(/[\u3400-\u9fff]/.test(t)||mod==='ifade')r=kac(t).replaceAll(' ','[^\\p{L}\\p{N}]+');
+  else if(/^[\u0600-\u06ff]+$/.test(t)){ic=t.length>4?t.replace(/^ال/,''):t;r='(?<![\\p{L}\\p{N}])[وفبكل]{0,2}(?:ال)?'+ic}
+  else if(/^[\u0590-\u05ff]+$/.test(t))r='(?<![\\p{L}\\p{N}])[והבכלמש]{0,2}'+t;
+  else{let s=kac(t);if(t.length>=4&&/[ptk]$/.test(t)){ic=t.slice(0,-1);s=ic+{p:'[pb]',t:'[td]',k:'[kg]'}[t.at(-1)]}r='(?<![\\p{L}\\p{N}])'+s+(t.length<3?'(?![\\p{L}\\p{N}])':'[\\p{L}\\p{N}]*')}
+  return{ic:mod==='ifade'?t.match(/[\p{L}\p{N}]+/u)?.[0]||t:ic,r:new RegExp(r,'gu')}})}}
+// [başlangıç, bitiş, kelime sırası] listesi, sıkıştırılmış metin üzerinde
+function yerler(n,s){const Y=[];s.L.forEach((x,i)=>{if(!n.includes(x.ic))return;x.r.lastIndex=0;let m,k=0;while((m=x.r.exec(n))&&k++<200){if(!m[0]){x.r.lastIndex++;continue}Y.push([m.index,m.index+m[0].length,i])}});return Y.sort((a,b)=>a[0]-b[0])}
+function puanla(n,s){const Y=yerler(n,s);if(!Y.length)return null;let eb=0,yer=Y[0][0];for(let i=0;i<Y.length;i++){const g=new Set;for(let j=i;j<Y.length&&Y[j][0]-Y[i][0]<350;j++)g.add(Y[j][2]);if(g.size>eb){eb=g.size;yer=Y[i][0]}}const c=new Set(Y.map(y=>y[2])).size,f=s.L.length>1?n.indexOf(s.ifade):-1;return{c,p:c*20+eb*10+(f>=0?40:0)+Math.log2(1+Y.length)*2-Math.log2(1+n.length/1000),yer:f>=0?f:yer}}
+let sonuc=[];
+async function ara(yeni){if(yeni){const q=$('q').value.trim();if(!q)return;son={q,dil:dilsec(),s:sorguYap(q,document.querySelector('[name=m]:checked').value)};bas=0;wno++;$('r').replaceChildren();$('w').replaceChildren();$('cok').hidden=true;const n=++no,d=+$('d').value;$('say').textContent='Aranıyor…';if(!son.s.L.length){$('say').textContent='Aranacak bir kelime yazın.';return}
+  let R=[],t0=performance.now();for(const b of bilgiler){if(d&&b.id!==d||son.dil&&!b.diller[son.dil])continue;const P=await metin(b.id);if(n!==no)return;for(let i=0;i<P.length;i++){if(son.dil&&!P[i].d.includes(son.dil))continue;const x=puanla(P[i].n,son.s);if(x)R.push({b,i,...x})}if(performance.now()-t0>40){$('say').textContent='Aranıyor… '+R.length+' aday';await bekle(0);if(n!==no)return;t0=performance.now()}}
+  const hep=son.s.L.length,tam=R.filter(x=>x.c===hep);son.eksik=!tam.length&&R.length>0;sonuc=tam.length?tam:R.filter(x=>x.c>=hep/2);sonuc.sort((a,b)=>b.p-a.p)}
+ if(!son)return;const dil=son.dil?DIL[son.dil]+' ':'';for(const x of sonuc.slice(bas,bas+20))await kart(x);bas+=20;$('cok').hidden=bas>=sonuc.length;
+ $('say').textContent=!bilgiler.length?'Henüz belge eklemediniz. Aşağıdan ekleyin ya da “Web’de ara” düğmesini kullanın.':sonuc.length?'Belgelerinizde '+dil+sonuc.length.toLocaleString('tr')+' sonuç'+(son.eksik?'. Kelimelerin hepsi bir arada geçmiyor, bir kısmının geçtiği yerler gösteriliyor.':', en ilgili olanlar üstte'):'Belgelerinizde '+dil+'sonuç bulunamadı. Daha az kelimeyle ya da web’de deneyin.'}
+function boyaliMetin(t,s,a,z){const yer=[],n=norm(t,yer),L=[];let i=a;for(const [x,y] of yerler(n,s)){const A=yer[x],Z=(yer[y-1]??A)+1;if(Z<=i||A>=z)continue;if(A>i)L.push([t.slice(i,A),0]);L.push([t.slice(Math.max(A,i),Z),1]);i=Z}if(i<z)L.push([t.slice(i,z),0]);return L}
+async function kart(x){const s=son,P=(await metin(x.b.id))[x.i],yer=[];norm(P.t,yer);if(s!==son)return;const o=yer[x.yer]||0;let A=Math.max(0,o-220),Z=Math.min(P.t.length,o+480);if(A)A=Math.max(0,P.t.indexOf(' ',A)+1)||A;
+ const a=E('article'),k=E('div','k'),p=pdf(x.b.ad),l=E('button','y a',p?'PDF’te aç':'Belgeyi indir');l.onclick=()=>p?goster(x.b,x.i+1,s.s):indir(x.b);k.append(E('b','',(p?'Sayfa ':'Bölüm ')+(x.i+1)),E('span','',ad(x.b.ad)+(P.o?' · taranmış sayfadan okundu':'')),l);
+ const m=E('p','tr');m.dir='auto';if(/^[^\p{L}]*[\u0600-\u06ff]/u.test(P.t.slice(A,Z)))m.className='ar';const doldur=(A,Z)=>{m.replaceChildren(A?'… ':'');for(const [t,v] of boyaliMetin(P.t,s.s,A,Z))m.append(v?E('mark','',t):t);if(Z<P.t.length)m.append(' …')};doldur(A,Z);a.append(k,m);
+ if(A||Z<P.t.length){const b=E('button','y','Tamamını göster');let ac=false;b.onclick=()=>{ac=!ac;b.textContent=ac?'Kısalt':'Tamamını göster';ac?doldur(0,P.t.length):doldur(A,Z)};a.append(b)}$('r').append(a)}
+async function indir(b){const u=URL.createObjectURL(await oku('dosya',b.id)),l=E('a');l.href=u;l.download=b.ad;l.click();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+$('f').onsubmit=e=>{e.preventDefault();sonis=()=>ara(true);ara(true)};$('cok').onclick=()=>ara(false);document.querySelectorAll('[name=m],#d').forEach(x=>x.onchange=()=>son&&ara(true));
+
+// ---------- PDF gösterme ve sarıya boyama ----------
+let G=null,gno=0;
+async function goster(b,sayfa,s){kapat();$('gt').textContent=ad(b.ad);$('gn').textContent='Açılıyor…';$('gos').showModal();const n=++gno;try{const g=await pdfAc(await oku('dosya',b.id)),p=await g.promise;if(n!==gno){g.destroy();return}G={b,s,g,p,sayfa,olcek:1,kutu:[]};$('gs').textContent='/ '+p.numPages;await ciz(true)}catch(e){if(n===gno)$('gn').textContent='Belge açılamadı: '+e.message}}
+function kapat(){gno++;G?.is?.cancel();G?.g.destroy();G=null;$('gh').replaceChildren();$('gl').replaceChildren();$('gc').width=0;$('gy').style.width=$('gy').style.height='0';if($('gos').open)$('gos').close()}
+async function ciz(kaydir){const g=G;if(!g)return;const n=++gno;g.is?.cancel();$('gp').value=g.sayfa;$('g1').disabled=g.sayfa<=1;$('g2').disabled=g.sayfa>=g.p.numPages;
+ try{const s=await g.p.getPage(g.sayfa),v0=s.getViewport({scale:1}),v=s.getViewport({scale:Math.min(1.7,($('gm').clientWidth-28)/v0.width)*g.olcek}),r=Math.min(devicePixelRatio||1,2),c=$('gc');if(n!==gno)return;
+  const y=$('gy');y.style.width=v.width+'px';y.style.height=v.height+'px';y.style.setProperty('--scale-factor',v.scale);$('gh').replaceChildren();$('gl').replaceChildren();g.kutu=[];c.width=v.width*r;c.height=v.height*r;
+  g.is=s.render({canvasContext:c.getContext('2d'),viewport:v,transform:[r,0,0,r,0,0]});await g.is.promise;if(n!==gno)return;
+  const P=(await metin(g.b.id))[g.sayfa-1],K=[];
+  if(P.k){const yer=[],N=norm(P.t,yer);for(const [a,z] of yerler(N,g.s)){const A=yer[a],Z=yer[z-1];P.k.forEach((k,i)=>{const e=P.k[i+1]?.[0]??P.t.length;if(k[0]<=Z&&e-1>A)K.push([k[1]*v.width,k[2]*v.height,k[3]*v.width,k[4]*v.height])})}}
+  else{const tc=await s.getTextContent(),{t,bas}=birlestir(tc.items),m=await pdfjs(),tl=new m.TextLayer({textContentSource:tc,container:$('gl'),viewport:v});await tl.render();if(n!==gno)return;const yer=[],N=norm(t,yer),o=y.getBoundingClientRect();
+   for(const [a,z] of yerler(N,g.s)){const A=yer[a],Z=yer[z-1]+1;tl.textDivs.forEach((d,i)=>{const T=d.firstChild,x=Math.max(0,A-bas[i]),w=T?Math.min(T.length,Z-bas[i]):0;if(!T||w<=x)return;const R=document.createRange();R.setStart(T,x);R.setEnd(T,w);for(const q of R.getClientRects())if(q.width>.5){const e=Math.min(q.width,q.height)*.2;K.push([q.left-o.left-e,q.top-o.top,q.right-o.left+e,q.bottom-o.top])}})}}
+  for(const [a,b,c2,d] of K){const i=E('i');Object.assign(i.style,{left:a-1+'px',top:b-1+'px',width:c2-a+2+'px',height:d-b+2+'px'});$('gh').append(i);g.kutu.push([...v.convertToPdfPoint(a-1,b-1),...v.convertToPdfPoint(c2+1,d+1)])}
+  $('gn').textContent=K.length?K.length+' yer sarıya boyandı':'Bu sayfada aranan metin yok';if(kaydir)$('gh').firstChild?.scrollIntoView({block:'center'})}
+ catch(e){if(n===gno&&e.name!=='RenderingCancelledException')$('gn').textContent='Sayfa gösterilemedi: '+e.message}}
+const git=s=>{if(G&&s>=1&&s<=G.p.numPages){G.sayfa=s;$('gm').scrollTop=0;ciz(true)}else if(G)$('gp').value=G.sayfa};
+$('g1').onclick=()=>git(G?.sayfa-1);$('g2').onclick=()=>git(G?.sayfa+1);$('gp').onchange=()=>git(parseInt($('gp').value)||0);$('gx').onclick=kapat;$('gos').oncancel=e=>{e.preventDefault();kapat()};
+for(const [i,k] of [['gb',1.25],['gk',.8]])$(i).onclick=()=>{if(G){G.olcek=Math.min(4,Math.max(.4,G.olcek*k));ciz(true)}};
+$('gos').onkeydown=e=>{if(e.target===$('gp'))return;if(e.key==='ArrowLeft')git(G?.sayfa-1);if(e.key==='ArrowRight')git(G?.sayfa+1)};
+// Açık sayfadaki boyalar PDF'in bir kopyasına işlenir; saklanan asıl dosya değişmez
+$('ga').onclick=async()=>{const g=G;if(!g)return;const w=window.open('','_blank'),y=$('gn').textContent;$('gn').textContent='Boyalı PDF hazırlanıyor…';
+ try{if(!window.PDFLib)await betik(CDN+'pdf-lib@1.17.1/dist/pdf-lib.min.js');const d=await PDFLib.PDFDocument.load(await (await oku('dosya',g.b.id)).arrayBuffer(),{updateMetadata:false}),s=d.getPage(g.sayfa-1);for(const [a,b,c,e] of g.kutu)s.drawRectangle({x:Math.min(a,c),y:Math.min(b,e),width:Math.abs(c-a),height:Math.abs(e-b),color:PDFLib.rgb(1,.88,0),blendMode:PDFLib.BlendMode.Multiply});
+  const u=URL.createObjectURL(new Blob([await d.save()],{type:'application/pdf'}));if(w)w.location=u+'#page='+g.sayfa;else{const l=E('a');l.href=u;l.download=ad(g.b.ad)+' (boyalı).pdf';l.click()}setTimeout(()=>URL.revokeObjectURL(u),600000);$('gn').textContent=y}
+ catch(e){w?.close();$('gn').textContent='Boyalı PDF hazırlanamadı: '+(/encrypt/i.test(e.message)?'dosya şifreli':e.message)}};
+
+oku('bilgi').then(b=>{bilgiler=b;liste()},()=>{$('dz').textContent='Bu tarayıcı belge saklamaya izin vermiyor (gizli pencere olabilir). Web araması çalışır.'});
+</script></body></html>
